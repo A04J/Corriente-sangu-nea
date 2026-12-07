@@ -184,8 +184,8 @@ h1 span{background:linear-gradient(90deg,var(--teal),var(--pink),var(--y),var(--
 /* Medi pequeño en la esquina */
 @media (min-width:721px){
 .app{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)!important}
-.who{position:fixed!important;left:14px;bottom:58px;top:auto!important;width:190px;height:auto!important;z-index:6;pointer-events:none}
-.who #hero{width:190px!important;height:auto!important;max-height:225px!important}
+.who{position:fixed!important;left:14px;bottom:58px;top:auto!important;width:160px;height:auto!important;z-index:6;pointer-events:none}
+.who #hero{width:160px!important;height:auto!important;max-height:190px!important}
 .who h2{display:none}
 .pair{grid-template-rows:1.18fr 1fr!important;gap:6px}
 }
@@ -322,11 +322,19 @@ const S=[
  {rk:[2,1.4],tt:6,say:"Si k es grande, el cuerpo elimina rápido: el equilibrio r/k es bajo y se alcanza enseguida. Mira cómo cambió la curva con k = 1,4.",l:`k ↑ &nbsp;⇒&nbsp; ${fr("r","k")} ↓ &nbsp;y&nbsp; τ ↓`,ga:"Con k grande la curva se acuesta muy temprano y en un valor bajo: el cuerpo elimina casi todo lo que entra. Poca medicina acumulada."},
  {rk:[2,0.2],tt:14,say:"Si k es pequeña, el cuerpo elimina despacio: el equilibrio es alto, 10 g, y tarda mucho en llegar. Ojo: podría ser peligroso.",l:`k ↓ &nbsp;⇒&nbsp; ${fr("r","k")} ↑ &nbsp;y&nbsp; τ ↑`,ga:"Con k pequeña la curva sube durante mucho tiempo y llega muy alto. En la vida real eso podría pasar la dosis tóxica."},
  {rk:[4,0.5],tt:12,say:"¿Y si duplico r? El equilibrio se duplica, pero el tiempo para llegar no cambia, porque τ solo depende de k. ¡Prueba los deslizadores!",l:`r ×2 &nbsp;⇒&nbsp; ${fr("r","k")} ×2, &nbsp; τ igual`,ga:"Duplicar la inyección duplica el nivel de equilibrio, pero no cambia qué tan rápido se alcanza. Juega con los deslizadores r y k para comprobarlo."},
- {rk:[2,0.5],tt:10,say:"Limitaciones: el modelo supone una inyección constante, una eliminación proporcional y que la sangre es un solo compartimento.",x:"<b>Limitaciones:</b> no considera absorción en tejidos, cambios en la función renal, dosis tóxica ni variaciones del volumen de sangre."}]},
+ {rk:[2,0.5],tt:10,say:"Limitaciones: el modelo supone una inyección constante, una eliminación proporcional y que la sangre es un solo compartimento.",x:"<b>Limitaciones:</b> no considera absorción en tejidos, cambios en la función renal, dosis tóxica ni variaciones del volumen de sangre."},
+ {op:"⚖️ Interpretación física",lb:"🩸 Glóbulo interpreta:",say:"Para cerrar la Fase 8 falta la interpretación física, científica e ingenieril del ejercicio. Le paso la palabra a mi amigo Glóbulo.",l:`entra = sale &nbsp;⇒&nbsp; r = k·x<sub>∞</sub> &nbsp;⇒&nbsp; x<sub>∞</sub> = ${fr("r","k")}`,ga:"Interpretación física: el modelo es un balance. Lo que entra a la sangre cada segundo, r, compite con lo que el cuerpo elimina cada segundo, k por x. Al principio casi no hay medicina, así que se elimina muy poco y la cantidad sube rápido. A medida que x crece, la eliminación crece hasta igualar la entrada, y entonces la cantidad se estabiliza en r sobre k: un estado estacionario, en el que todo sigue moviéndose pero el total ya no cambia."},
+ {op:"🔬 Interpretación científica",lb:"🩸 Glóbulo interpreta:",say:"Glóbulo, ¿y la interpretación científica?",l:`t<sub>½</sub> = ${fr("ln 2","k")} ≈ 1,39 s`,ga:"Interpretación científica: este es un modelo de un solo compartimento con eliminación de primer orden, es decir, el cuerpo elimina una fracción constante de lo que hay en cada segundo. De ahí sale la vida media de eliminación, el tiempo en que la cantidad se reduciría a la mitad si dejaran de inyectar: ln 2 sobre k, que con k igual a 0,5 es de unos 1,39 segundos. Y la constante de tiempo, 1 sobre k, nos dice qué tan rápido el sistema se acerca al equilibrio."},
+ {op:"🛠️ Interpretación ingenieril",lb:"🩸 Glóbulo interpreta:",say:"Y para terminar, la interpretación ingenieril.",l:`r = k·x<sub>deseado</sub>`,ga:"Interpretación ingenieril: en ingeniería biomédica este modelo sirve para diseñar la dosis. Si queremos mantener cierto nivel de medicina en la sangre, la ecuación nos dice a qué rapidez inyectar: r igual a k por el nivel deseado. Ese nivel de equilibrio debe quedar por encima del mínimo efectivo y por debajo del tóxico, y el tiempo de espera para llegar a él es de unas cinco veces uno sobre k. Es la idea detrás de las bombas de infusión, la anestesia y los tratamientos de mantenimiento."}]},
 {t:"Fase 9 · Conclusiones",m:"h",s:[
- {say:"Fase 9: conclusiones. Primero: entender la situación antes de escribir la ecuación. Si no sé qué entra y qué sale, no puedo plantear el balance.",x:"<b>1.</b> Comprender el fenómeno antes de formular: el balance «entra − sale» salió de entender la situación."},
- {say:"Segundo: el modelo conecta las variables y su solución dice que la cantidad crece y se estabiliza en r/k, con una rapidez que depende de k.",l:`${fr("dx","dt")} = r − kx &nbsp;⇒&nbsp; x(t) = ${fr("r","k")}(1 − e<sup>−kt</sup>)`},
- {fx:1,say:"Y tercero: las ecuaciones diferenciales sirven para predecir y decidir, como ajustar una dosis. Eso sí, el modelo es una simplificación y se puede mejorar.",x:"<b>Utilidad:</b> predecir niveles de medicina y ajustar dosis. <b>Mejoras:</b> varios compartimentos, eliminación no lineal, dosis intermitentes."}]},
+ {lb:"🩸 Glóbulo concluye:",say:"Fase 9: conclusiones. Esta parte se la dejo a mi amigo Glóbulo.",ga:"Fase 9: conclusiones. Primero, lo que se quería lograr con este ejercicio: a partir de una situación real, una medicina que entra a la sangre mientras el cuerpo la elimina, construir un modelo con una ecuación diferencial, resolverlo, graficarlo e interpretarlo. Es decir, pasar de una historia a las matemáticas y volver a la historia.",x:"<b>Objetivo:</b> construir, resolver e interpretar el modelo de la cantidad de medicina x(t) a partir de una situación real."},
+ {lb:"🩸 Glóbulo concluye:",say:"Glóbulo, ¿cuál es la primera conclusión?",ga:"Primera conclusión: hay que entender la situación antes de escribir la ecuación. Solo cuando identificamos qué entra, qué sale y de qué depende cada cosa pudimos plantear el balance «entra menos sale». Sin esa comprensión, la ecuación habría sido solo una fórmula sin sentido.",x:"<b>1.</b> Comprender el fenómeno antes de formular: el balance «entra − sale» salió de entender la situación."},
+ {lb:"🩸 Glóbulo concluye:",say:"¿Y la segunda?",ga:"Segunda conclusión: las variables y los parámetros se conectan en el modelo. El tiempo t es la variable independiente, x es la dependiente, r mide la entrada y k la eliminación. Todo quedó resumido en una sola ecuación, de primer orden, lineal y de variables separables, con la condición inicial de que al comienzo no había medicina.",l:`${fr("dx","dt")} = r − kx, &nbsp; x(0) = ${n(0)}`},
+ {lb:"🩸 Glóbulo concluye:",say:"¿Qué obtuvimos al final?",ga:"Lo que obtuvimos: al resolverla con la condición inicial llegamos a x de t igual a r sobre k por uno menos e a la menos k t. Esta solución dice que la cantidad empieza en cero, crece sin pasarse nunca de r sobre k, y se acerca a ese valor con una rapidez que depende de k.",l:`x(t) = ${fr("r","k")}(1 − e<sup>−kt</sup>)`},
+ {say:"Hagamos el análisis final de la gráfica.",ga:"Análisis final de la gráfica: la cantidad de medicina empieza en cero, sube rápido y se va frenando hasta estabilizarse en la línea rosada, r sobre k. En el ejemplo son 4 gramos: a los 2 segundos ya llevamos el 63,2 % y a los 10 segundos, más del 99 %. Eso es lo que queríamos mostrar: la medicina se acumula en la sangre, pero se estabiliza en un nivel de equilibrio.",l:`x(0) = ${n(0)} &nbsp;→&nbsp; x(t) → ${fr("r","k")}`},
+ {lb:"🩸 Glóbulo concluye:",say:"¿Y para qué sirve todo esto?",ga:"Tercera conclusión: las ecuaciones diferenciales sirven para predecir y decidir. Con este modelo podemos estimar cuánta medicina habrá en la sangre en cualquier instante y ajustar la dosis para quedar en el nivel adecuado: ni por debajo del efectivo ni por encima del tóxico.",x:"<b>Utilidad:</b> predecir los niveles de medicina en la sangre y ajustar la dosis."},
+ {lb:"🩸 Glóbulo concluye:",fx:1,say:"Y para cerrar, las limitaciones y mejoras.",ga:"Por último, las limitaciones y mejoras: el modelo supone una inyección constante, una eliminación proporcional y la sangre como un solo compartimento. Se puede mejorar con varios compartimentos, eliminación no lineal y dosis intermitentes. Aun así, nos mostró que con una ecuación sencilla se puede entender un fenómeno real. ¡Gracias por acompañarnos!",x:"<b>Limitaciones:</b> inyección constante, eliminación proporcional, un solo compartimento. <b>Mejoras:</b> varios compartimentos, eliminación no lineal, dosis intermitentes."}]},
+
 {t:"Despedida",m:"h",s:[{end:1,p:"wave",say:"¡Gracias por acompañarme en este viaje por la sangre! 👋 Nos veremos en otro momento."}]}];
 const HND={
 "1.1":{hm:[{v:[93,45],tag:"entrada: r g/s"}],h:[{g:["n",3],tag:"x = r·t sin eliminación"}]},
@@ -341,6 +349,7 @@ const HND={
 "8.0":{hm:[{g:["e",12],tag:"t → ∞"}],h:[{g:["e",12],tag:"equilibrio r/k"}]},
 "8.2":{hm:[{g:["e",12],tag:"equilibrio bajo"}],h:[{g:["c",1],tag:"se acuesta pronto"},{g:["e",12],tag:"equilibrio bajo"}]},
 "8.3":{hm:[{g:["e",13],tag:"equilibrio alto"}],h:[{g:["c",7],tag:"sigue subiendo"},{g:["e",13],tag:"¡nivel alto!"}]},
+"8.6":{h:[{g:["e",12],tag:"estado estacionario"}]},"8.7":{h:[{g:["u"],tag:"τ = 1/k = 2 s"}]},"8.8":{h:[{g:["e",12],tag:"nivel deseado"}]},"9.4":{h:[{g:["o"],tag:"parte del origen"},{g:["c",6],tag:"crece y se aplana"},{g:["e",12],tag:"equilibrio"}]},
 "8.4":{hm:[{g:["e",12],tag:"equilibrio ×2"}],h:[{g:["e",12],tag:"nivel ×2"},{g:["c",2],tag:"misma rapidez"}]}};
 const flat=[];S.forEach((sc,i)=>sc.s.forEach((st,j)=>flat.push([i,j])));
 let g=0,t=0,raf,pl,ty,pt,cur=null;
@@ -380,7 +389,7 @@ $("cM").innerHTML=hero.outerHTML.replace('id="hero"','id="heroC"').replace('id="
 const CM={svg:$("heroC"),mouth:$("cmouth"),say:$("csay"),bub:$("cbub"),mood:()=>"h"};
 const firstGa=flat.findIndex(([i,j])=>S[i].s[j].ga),FINTRO="¡Hola! Yo soy Glóbulo, el amigo de Medi, y me voy a encargar del análisis de la gráfica y de lo que pasa en el cuerpo. ";
 const cs=()=>{const[i,j]=flat[g];return Object.assign({},S[i].s[j],HND[i+"."+j])};
-const pbT=()=>{const x=cs();return x.say+(x.ga?"<br><small>👇 Mi amigo Glóbulo te lo explica aquí abajo.</small>":"")};
+const pbT=()=>{const x=cs();return x.say+(x.ga?"<br><small>👉 Mi amigo Glóbulo te lo explica a la derecha.</small>":"")};
 const frT=()=>(g===firstGa?FINTRO:"")+cs().ga;
 const aud={};let db=null,TOK=0,RAF=0,AUD=null,playKey=null,AC=null,pend=null;
 function stopSay(){TOK++;cancelAnimationFrame(RAF);if(AUD){AUD.pause();AUD=null}playKey=null;
@@ -408,10 +417,10 @@ function say(w,html,key,done,hs){stopSay();const my=TOK,f=[];let hi=-1;
   RAF=requestAnimationFrame(lp)})(t0)}
 function runStep(first){if(INTRO)return;const x=cs(),gg=g;
  say(PB,pbT(),first?null:g,()=>{if(x.ga)setTimeout(()=>{if(gg===g)friendEnter()},600)},x.hm)}
-function friendEnter(){const gg=g;$("fw").classList.add("show");FR.svg.classList.add("wave");setTimeout(()=>FR.svg.classList.remove("wave"),2300);
+function friendEnter(){const gg=g;$("ga").querySelector("b").textContent=cs().lb||"🩸 Glóbulo analiza la gráfica:";$("fw").classList.add("show");FR.svg.classList.add("wave");setTimeout(()=>FR.svg.classList.remove("wave"),2300);
  if(innerWidth<=1180)$("lab").scrollIntoView({behavior:"smooth",block:"start"});
  setTimeout(()=>{if(gg===g)say(FR,frT(),"f"+gg,null,cs().h)},1000)}
-function hideFriend(){const fw=$("fw");if(fw.classList.contains("show")&&innerWidth<=1180)scrollTo({top:0,behavior:"smooth"});fw.classList.remove("show");FR.svg.classList.remove("wave");$("gat").innerHTML="💤 Glóbulo descansa… lo despierto cuando toque analizar la gráfica."}
+function hideFriend(){const fw=$("fw");if(fw.classList.contains("show")&&innerWidth<=1180)scrollTo({top:0,behavior:"smooth"});fw.classList.remove("show");FR.svg.classList.remove("wave");$("gat").innerHTML=""}
 function audioState(){const h=!!aud[g],f=!!aud["f"+g];
  $("mg").classList.toggle("on",h);$("rp").hidden=!h;$("dl").hidden=!h;$("mg").textContent=playKey===g?"⏸":"📣";
  $("fmg").classList.toggle("on",f);$("frp").hidden=!f;$("fdl").hidden=!f;$("fmg").textContent=playKey==="f"+g?"⏸":"📣";const im=$("imm");if(im){const a=!!aud[ik];im.classList.toggle("on",a);$("irp").hidden=!a;$("idl").hidden=!a;im.textContent=playKey===ik?"⏸":"📣"}}
@@ -522,7 +531,7 @@ $("cmm").onclick=()=>mgc(ck,CM,cgt);$("crp").onclick=()=>{pend=[ck,CM,cgt];$("fi
 function cineReset(){const c=$("cine"),k=$("cam");c.className="";k.style.transform="";k.style.transformOrigin="";$("scene").classList.remove("prep","inject");["fx","lens"].forEach(i=>$(i).classList.remove("go","on"))}
 function flyTo(src,dst,ms,cb){const a=src.getBoundingClientRect(),f=src.cloneNode(true);f.id="flyI";f.setAttribute("class","wave");
  f.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;transition-duration:${ms}ms`;document.body.appendChild(f);src.style.visibility="hidden";
- setTimeout(()=>{const b=dst.getBoundingClientRect();f.style.left=b.left+"px";f.style.top=b.top+"px";f.style.width=b.width+"px";f.style.height=b.height+"px"},60);
+ setTimeout(()=>{placeMedi();const b=dst.getBoundingClientRect();f.style.left=b.left+"px";f.style.top=b.top+"px";f.style.width=b.width+"px";f.style.height=b.height+"px"},60);
  setTimeout(()=>{f.remove();dst.style.visibility="";if(cb)cb()},ms+150)}
 function introFly(){if(!INTRO||FLY)return;FLY=1;stopSay();CINE=true;const c=$("cine");c.hidden=false;cineReset();CM.svg.style.visibility="hidden";
  requestAnimationFrame(()=>{c.classList.add("on");$("intro").classList.add("out");flyTo(IM.svg,CM.svg,1300,startCine)});
@@ -550,5 +559,11 @@ function lip(svg,path){if(!path)return;new MutationObserver(()=>{const m=/a12 ([
  if(el){el.setAttribute("ry",(3+r*1.15).toFixed(1));t.setAttribute("cy",(r*.8).toFixed(1));t.setAttribute("ry",(2+r*.25).toFixed(1))}}).observe(path,{attributes:true,attributeFilter:["d"]})}
 lip(hero,$("mouth"));lip($("friend"),$("fmouth"));lip($("heroI"),$("imouth"));lip($("heroC"),$("cmouth"));
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.id==="fly"||n.id==="flyI"){n._p=-1;poseTick()}}))).observe(document.body,{childList:true,subtree:true});
-hero.style.visibility="hidden";initDB();render(true);introStart();
+hero.style.visibility="hidden";function placeMedi(){const w=document.querySelector(".who"),b=$("board");if(!w||!b)return;
+ if(getComputedStyle(w).position!=="fixed"){w.style.left="";w.style.bottom="";return}
+ const r=b.getBoundingClientRect(),wd=w.offsetWidth||160;w.style.left=Math.max(4,r.right-wd-26)+"px";w.style.bottom=Math.max(0,innerHeight-r.bottom+6)+"px"}
+addEventListener("resize",placeMedi);addEventListener("scroll",placeMedi,{passive:true});
+if(window.ResizeObserver){const ro=new ResizeObserver(placeMedi);[$("board"),$("bub"),document.querySelector(".mid")].forEach(e=>e&&ro.observe(e))}
+placeMedi();setTimeout(placeMedi,300);
+initDB();render(true);introStart();
 </script></body></html>
